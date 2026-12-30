@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, ! 🐧✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka, Pacifico, and Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================
+       PASTEL GIRL-BESTIE THEME & ANIMATIONS
+       (Soft Lavender, Peach, Mint, Baby Blue, Cream)
+       ============================================ */
+    :root {
+      --bg-cream: #fffaf5;
+      --lavender-soft: #f3e8ff;
+      --lavender: #a855f7;
+      --lavender-dark: #7e22ce;
+      --peach: #ff9b71;
+      --peach-dark: #e06d44;
+      --peach-light: #ffb594;
+      --teal: #38a3a5;
+      --teal-dark: #257a7c;
+      --ink: #38444d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-script {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .font-body {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Pastel Checkered Gingham Background */
+    .bg-gingham-mint {
+      background-color: #f4f0ff;
+      background-image:
+        linear-gradient(90deg, rgba(196, 181, 253, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(196, 181, 253, 0.28) 50%, transparent 50%);
+      background-size: 44px 44px;
+    }
+
+    .bg-sky-gradient {
+      background: radial-gradient(circle at top, #f3e8ff 0%, #e0f2fe 52%, #e6faf3 100%);
+    }
+
+    .bg-peach-gradient {
+      background: radial-gradient(circle at center, #fff7f0 0%, #ffe8d6 58%, #f3e8ff 100%);
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: scale(0.97) translateY(12px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen.visible {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Cute 3D Pill Buttons */
+    .btn-pill {
+      background: linear-gradient(180deg, var(--peach-light) 0%, var(--peach) 100%);
+      color: #ffffff;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 0 var(--peach-dark), 0 12px 20px rgba(224, 109, 68, 0.28);
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--peach-dark), 0 15px 24px rgba(224, 109, 68, 0.34);
+    }
+
+    .btn-pill:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--peach-dark), 0 4px 10px rgba(224, 109, 68, 0.22);
+    }
+
+    .btn-teal {
+      background: linear-gradient(180deg, #57cc99 0%, var(--teal) 100%);
+      color: #ffffff;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 0 var(--teal-dark), 0 12px 20px rgba(56, 163, 165, 0.28);
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-teal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--teal-dark), 0 15px 24px rgba(56, 163, 165, 0.34);
+    }
+
+    .btn-teal:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--teal-dark);
+    }
+
+    .btn-soft {
+      background: #ffffff;
+      color: #6b21a8;
+      border: 2.5px solid #d8b4fe;
+      box-shadow: 0 4px 0 #c4b5fd, 0 8px 16px rgba(56, 68, 77, 0.08);
+      border-radius: 9999px;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .btn-soft:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #c4b5fd;
+    }
+
+    .btn-soft:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #c4b5fd;
+    }
+
+    /* Floating & Bobbing Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      50% { transform: scale(1.14, 0.9) rotate(2deg); opacity: 0.9; }
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(0.6); opacity: 0.8; }
+      100% { transform: translateY(-34px) scale(1.4); opacity: 0; }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .animate-bounce-soft {
+      animation: bounceSoft 2.4s ease-in-out infinite;
+    }
+
+    .animate-flame {
+      animation: flicker 0.55s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .smoke-puff {
+      animation: smokeRise 1s ease-out forwards;
+    }
+
+    /* Flip Cards for Best-Friend Promises */
+    .flip-card {
+      perspective: 1000px;
+      height: 175px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.15rem;
+      box-shadow: 0 10px 22px rgba(56, 68, 77, 0.1);
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Polaroid Cards */
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 28px 10px;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(56, 68, 77, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) !important;
+      z-index: 10;
+    }
+
+    .photo-slot {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(56, 68, 77, 0.45);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Progress Dots (Desktop/Mobile) -->
+  <div id="nav-dots" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-white/85 backdrop-blur-sm px-4 py-2 rounded-full shadow-md border border-[#d8b4fe]">
+    <button data-goto="screen-1" title="Welcome" class="dot w-2.5 h-2.5 rounded-full bg-[#a855f7] transition-all"></button>
+    <button data-goto="screen-2" title="Celebration" class="dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] transition-all"></button>
+    <button data-goto="screen-3" title="Memories" class="dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] transition-all"></button>
+    <button data-goto="screen-4" title="Promises" class="dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] transition-all"></button>
+    <button data-goto="screen-5" title="Letter" class="dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] transition-all"></button>
+    <button data-goto="screen-6" title="Make a Wish" class="dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] transition-all"></button>
+  </div>
+
+  <!-- Subtle Floating Customize Button -->
+  <button
+    id="open-customize-btn"
+    title="Customize name, message, promises, date & photos"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-white/95 hover:bg-white text-[#38444d] border-2 border-[#d8b4fe] rounded-full px-3.5 py-2 shadow-lg transition transform hover:scale-105 active:scale-95 text-sm font-bold"
+  >
+    <svg class="w-4 h-4 text-[#a855f7]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <span class="hidden sm:inline">Customize</span>
+  </button>
+
+  <!-- ============================================
+       SCREEN 1: WELCOME INVITE
+       ============================================ -->
+  <section id="screen-1" class="screen active bg-sky-gradient px-4 py-12 pb-20">
+    <div class="max-w-xl w-full flex flex-col items-center text-center">
+      <span class="inline-block bg-white/85 border-2 border-[#d8b4fe] text-[#7e22ce] font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-4 shadow-sm">
+        🐧 Special Surprise For My Girl Bestie
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-bold text-[#2c3e50] tracking-tight mb-2 leading-tight">
+        Happy Birthday to My<br/>
+        Girl Bestie, <span id="welcome-name" class="text-[#e06d44]">Bestie</span>! 🎉
+      </h1>
+      <p class="text-base sm:text-lg text-[#4a6070] font-medium mb-5">
+        Meri sabse khaas dost ke liye ek chhota sa surprise... Open karegi?
+      </p>
+
+      <!-- Cute Boy Penguin & Girl Penguin (with lavender bow!) High-Fiving SVG -->
+      <div class="w-72 h-56 sm:w-80 sm:h-64 flex items-center justify-center mb-6">
+        <svg class="w-full h-full animate-float" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground Shadow -->
+          <ellipse cx="160" cy="206" rx="108" ry="12" fill="rgba(168,85,247,0.14)"/>
+
+          <!-- Sparkle high-five burst between wings -->
+          <g transform="translate(160, 108)">
+            <path d="M0 -18 L3 -6 L15 -3 L3 0 L0 12 L-3 0 L-15 -3 L-3 -6 Z" fill="#ffcf56"/>
+            <circle cx="-12" cy="-14" r="3.5" fill="#ff9b71"/>
+            <circle cx="14" cy="-12" r="3.5" fill="#c084fc"/>
+          </g>
+
+          <!-- Left: Cute Boy Penguin (Baby Blue & Mint Scarf + Party Hat) -->
+          <g transform="translate(46, 40)">
+            <ellipse cx="44" cy="158" rx="14" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+            <ellipse cx="80" cy="158" rx="14" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+            <!-- Body -->
+            <path d="M18 98 C18 32, 106 32, 106 98 C106 146, 88 158, 62 158 C36 158, 18 146, 18 98 Z" fill="#4f5d75" stroke="#38444d" stroke-width="4"/>
+            <path d="M32 102 C32 62, 92 62, 92 102 C92 140, 80 150, 62 150 C44 150, 32 140, 32 102 Z" fill="#fffaf3"/>
+            <!-- Raised High-Five Wing -->
+            <path d="M96 92 C114 76, 120 64, 114 58 C106 54, 96 70, 90 82 Z" fill="#4f5d75" stroke="#38444d" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Happy Left Wing -->
+            <path d="M22 98 C4 106, 2 122, 14 126 C22 128, 28 112, 26 100 Z" fill="#4f5d75" stroke="#38444d" stroke-width="3.5"/>
+            <!-- Cozy Baby Blue & Mint Scarf -->
+            <path d="M28 96 Q62 110 96 96 L94 108 Q62 120 30 108 Z" fill="#38a3a5" stroke="#38444d" stroke-width="3"/>
+            <path d="M38 106 L34 134 L48 134 L50 108 Z" fill="#7dd3fc" stroke="#38444d" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Eyes & Cheeks -->
+            <path d="M44 74 Q51 66 58 74" fill="none" stroke="#38444d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M68 74 Q75 66 82 74" fill="none" stroke="#38444d" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="38" cy="83" rx="6" ry="3.5" fill="#ffb594"/>
+            <ellipse cx="86" cy="83" rx="6" ry="3.5" fill="#ffb594"/>
+            <path d="M55 80 Q62 74 69 80 Q62 90 55 80 Z" fill="#ffb347" stroke="#38444d" stroke-width="2.5"/>
+            <!-- Party Hat -->
+            <polygon points="48,22 72,38 40,42" fill="#7dd3fc" stroke="#38444d" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="48" cy="20" r="5" fill="#ffcf56" stroke="#38444d" stroke-width="2"/>
+          </g>
+
+          <!-- Right: Cute Girl Penguin (Lavender Bow + Peach Scarf + Balloon) -->
+          <g transform="translate(150, 40)">
+            <ellipse cx="44" cy="158" rx="14" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+            <ellipse cx="80" cy="158" rx="14" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+            <!-- Body -->
+            <path d="M18 98 C18 32, 106 32, 106 98 C106 146, 88 158, 62 158 C36 158, 18 146, 18 98 Z" fill="#6b7a8f" stroke="#38444d" stroke-width="4"/>
+            <path d="M32 102 C32 62, 92 62, 92 102 C92 140, 80 150, 62 150 C44 150, 32 140, 32 102 Z" fill="#fffaf3"/>
+            <!-- Cute Lavender Bow on top of head -->
+            <g transform="translate(76, 40) rotate(14)">
+              <path d="M0 0 C-14 -12, -18 8, -2 2 Z" fill="#c084fc" stroke="#38444d" stroke-width="2.5"/>
+              <path d="M0 0 C14 -12, 18 8, 2 2 Z" fill="#c084fc" stroke="#38444d" stroke-width="2.5"/>
+              <circle cx="0" cy="1" r="4" fill="#ffcf56" stroke="#38444d" stroke-width="2"/>
+            </g>
+            <!-- Raised High-Five Wing -->
+            <path d="M28 92 C10 76, 4 64, 10 58 C18 54, 28 70, 34 82 Z" fill="#6b7a8f" stroke="#38444d" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Happy Right Wing holding tiny balloon string -->
+            <path d="M102 98 C120 106, 122 122, 110 126 C102 128, 96 112, 98 100 Z" fill="#6b7a8f" stroke="#38444d" stroke-width="3.5"/>
+            <line x1="112" y1="114" x2="122" y2="34" stroke="#38444d" stroke-width="2" stroke-dasharray="3,2"/>
+            <ellipse cx="122" cy="18" rx="16" ry="20" fill="#d8b4fe" stroke="#38444d" stroke-width="3"/>
+            <!-- Peach Scarf -->
+            <path d="M28 96 Q62 110 96 96 L94 108 Q62 120 30 108 Z" fill="#ff9b71" stroke="#38444d" stroke-width="3"/>
+            <path d="M76 106 L80 134 L66 134 L64 108 Z" fill="#ffcf56" stroke="#38444d" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Eyes & Cheeks -->
+            <circle cx="48" cy="72" r="4.5" fill="#38444d"/>
+            <circle cx="76" cy="72" r="4.5" fill="#38444d"/>
+            <circle cx="50" cy="70" r="1.5" fill="#fff"/>
+            <circle cx="78" cy="70" r="1.5" fill="#fff"/>
+            <!-- Cute little eyelashes -->
+            <path d="M43 68 L40 65" stroke="#38444d" stroke-width="2" stroke-linecap="round"/>
+            <path d="M81 68 L84 65" stroke="#38444d" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="38" cy="83" rx="6" ry="3.5" fill="#ffb594"/>
+            <ellipse cx="86" cy="83" rx="6" ry="3.5" fill="#ffb594"/>
+            <path d="M55 80 Q62 74 69 80 Q62 90 55 80 Z" fill="#ffb347" stroke="#38444d" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <button data-goto="screen-2" class="btn-pill px-10 py-3.5 text-lg sm:text-xl">
+        Open Your Surprise 🎁
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 2: CELEBRATION SCREEN
+       ============================================ -->
+  <section id="screen-2" class="screen bg-peach-gradient px-4 py-12 pb-20 overflow-hidden">
+    <div class="relative max-w-2xl w-full flex flex-col items-center text-center">
+      <!-- Floating Celebration Icons -->
+      <div class="absolute -top-4 left-2 text-3xl animate-bounce-soft">🎊</div>
+      <div class="absolute top-6 right-2 text-3xl animate-float">🎈</div>
+      <div class="absolute bottom-24 left-4 text-3xl animate-float">✨</div>
+      <div class="absolute bottom-20 right-4 text-3xl animate-bounce-soft">🥳</div>
+
+      <h1 class="text-4xl sm:text-6xl font-bold text-[#e06d44] leading-tight mb-2 drop-shadow-sm">
+        Happy Birthday,<br/>
+        <span id="celebration-name" class="text-[#7e22ce]">Bestie!</span>
+      </h1>
+      <p class="font-script text-xl sm:text-2xl text-[#38a3a5] mb-6">
+        Mera hamesha ka support system ✨
+      </p>
+
+      <!-- Cute Girl Penguin Holding Birthday Gift Box -->
+      <div class="w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center mb-6">
+        <svg class="w-full h-full animate-float" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="120" cy="212" rx="56" ry="10" fill="rgba(168,85,247,0.16)"/>
+          <!-- Feet -->
+          <ellipse cx="96" cy="202" rx="16" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+          <ellipse cx="144" cy="202" rx="16" ry="8" fill="#ffb347" stroke="#38444d" stroke-width="3.5"/>
+          <!-- Body -->
+          <ellipse cx="120" cy="138" rx="58" ry="66" fill="#5c6b7e" stroke="#38444d" stroke-width="4"/>
+          <ellipse cx="120" cy="146" rx="42" ry="52" fill="#fffaf3"/>
+          <!-- Party Hat + Lavender Bow accent -->
+          <polygon points="120,24 98,74 142,74" fill="#c084fc" stroke="#38444d" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="120" cy="22" r="7" fill="#ffcf56" stroke="#38444d" stroke-width="2.5"/>
+          <line x1="108" y1="52" x2="132" y2="52" stroke="#fff" stroke-width="3"/>
+          <!-- Joyful eyes -->
+          <path d="M94 108 Q103 98 112 108" fill="none" stroke="#38444d" stroke-width="4" stroke-linecap="round"/>
+          <path d="M128 108 Q137 98 146 108" fill="none" stroke="#38444d" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="86" cy="118" rx="7" ry="4" fill="#ffb594"/>
+          <ellipse cx="154" cy="118" rx="7" ry="4" fill="#ffb594"/>
+          <path d="M112 116 Q120 110 128 116 Q120 127 112 116 Z" fill="#ffb347" stroke="#38444d" stroke-width="3"/>
+          <!-- Gift Box held in front -->
+          <rect x="88" y="138" width="64" height="50" rx="8" fill="#a8e6cf" stroke="#38444d" stroke-width="3.5"/>
+          <rect x="114" y="138" width="12" height="50" fill="#ff9b71" stroke="#38444d" stroke-width="2.5"/>
+          <rect x="88" y="158" width="64" height="10" fill="#ff9b71" stroke="#38444d" stroke-width="2.5"/>
+          <path d="M120 138 C102 122, 92 134, 108 138 Z" fill="#ff9b71" stroke="#38444d" stroke-width="2.5"/>
+          <path d="M120 138 C138 122, 148 134, 132 138 Z" fill="#ff9b71" stroke="#38444d" stroke-width="2.5"/>
+          <!-- Wings holding gift -->
+          <ellipse cx="82" cy="160" rx="11" ry="18" fill="#5c6b7e" stroke="#38444d" stroke-width="3.5"/>
+          <ellipse cx="158" cy="160" rx="11" ry="18" fill="#5c6b7e" stroke="#38444d" stroke-width="3.5"/>
+        </svg>
+      </div>
+
+      <p class="text-base sm:text-lg text-[#4a6070] max-w-md mb-7 font-medium">
+        Aaj tera din hai! Aur yeh chhota sa gift tujhe yaad dilane ke liye hai ki tu meri sabse best dost hai—hamesha ke liye.
+      </p>
+
+      <button data-goto="screen-3" class="btn-teal px-9 py-3.5 text-lg">
+        See Our Memories 📸 →
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 3: POLAROID MEMORY GALLERY
+       ============================================ -->
+  <section id="screen-3" class="screen bg-gingham-mint px-4 py-12 pb-24">
+    <div class="max-w-5xl w-full flex flex-col items-center text-center">
+      <h2 class="text-3xl sm:text-5xl font-bold text-[#6b21a8] mb-2">
+        Our Bestie Memories 📸
+      </h2>
+      <p class="text-sm sm:text-base text-[#4a6070] mb-8 font-medium">
+        Tip: Kisi bhi photo frame par click karke apni bestie photos upload kar sakte ho!
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full mb-8">
+        <!-- Polaroid 1 -->
+        <div class="polaroid -rotate-2">
+          <div class="photo-slot w-full h-52 rounded-lg bg-[#f3e8ff]" data-slot="mem1">
+            <img id="img-mem1" alt="Memory 1" src="" />
+          </div>
+          <p class="font-script text-xl text-[#7e22ce] mt-3">Bestie For Life</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid rotate-2">
+          <div class="photo-slot w-full h-52 rounded-lg bg-[#fff2eb]" data-slot="mem2">
+            <img id="img-mem2" alt="Memory 2" src="" />
+          </div>
+          <p class="font-script text-xl text-[#e06d44] mt-3">Funny Moment😂 </p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid -rotate-1">
+          <div class="photo-slot w-full h-52 rounded-lg bg-[#e8faf2]" data-slot="mem3">
+            <img id="img-mem3" alt="Memory 3" src="" />
+          </div>
+          <p class="font-script text-xl text-[#257a7c] mt-3">Keep Smiling ☻ </p>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid rotate-3">
+          <div class="photo-slot w-full h-52 rounded-lg bg-[#e0f2fe]" data-slot="mem4">
+            <img id="img-mem4" alt="Memory 4" src="" />
+          </div>
+          <p class="font-script text-xl text-[#0369a1] mt-3">Unbreakable Bond</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button data-goto="screen-2" class="btn-soft px-6 py-2.5 text-base">
+          ← Back
+        </button>
+        <button data-goto="screen-4" class="btn-pill px-8 py-3 text-lg">
+          Bestie Promises 🤝 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 4: 6 FLIP-TO-REVEAL BESTIE PROMISES
+       ============================================ -->
+  <section id="screen-4" class="screen bg-sky-gradient px-4 py-12 pb-24">
+    <div class="max-w-5xl w-full flex flex-col items-center text-center">
+      <h2 class="text-3xl sm:text-5xl font-bold text-[#2c3e50] mb-2">
+        My Promises To You 🤝
+      </h2>
+      <p class="text-sm sm:text-base text-[#4a6070] mb-8 font-medium">
+        Har card par tap / click karke dekho mere 6 bestie promises!
+      </p>
+
+      <!-- 6 Interactive Flip Cards (Populated by JS) -->
+      <div id="promises-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full max-w-4xl mb-10"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button data-goto="screen-3" class="btn-soft px-6 py-2.5 text-base">
+          ← Back
+        </button>
+        <button data-goto="screen-5" class="btn-teal px-8 py-3 text-lg">
+          Read My Letter 💌 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 5: HEARTFELT BESTIE LETTER
+       ============================================ -->
+  <section id="screen-5" class="screen bg-peach-gradient px-4 py-12 pb-24">
+    <div class="max-w-3xl w-full bg-[#fffdf9]/95 border-4 border-[#d8b4fe] rounded-3xl shadow-2xl p-6 sm:p-10 relative">
+      <!-- Top cute stickers -->
+      <div class="absolute -top-5 left-6 bg-white border-2 border-[#d8b4fe] rounded-2xl px-3 py-1.5 shadow-md text-xl -rotate-6">🐧</div>
+      <div class="absolute -top-5 right-8 bg-white border-2 border-[#ffd0b8] rounded-2xl px-3 py-1.5 shadow-md text-xl rotate-6">✨</div>
+
+      <div class="text-center mb-5">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#6b21a8]">
+          A Note For You, <span id="letter-name" class="text-[#e06d44]">Bestie</span> 💌
+        </h2>
+        <p class="text-xs sm:text-sm text-[#64748b] mt-1">From your forever supporter & lifelong best friend</p>
+      </div>
+
+      <div id="letter-content" class="font-body text-[#38444d] text-sm sm:text-base leading-relaxed space-y-3 bg-[#faf5ff] p-5 sm:p-7 rounded-2xl border-2 border-[#e9d5ff] shadow-inner text-left">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <button data-goto="screen-4" class="btn-soft px-6 py-2.5 text-base">
+          ← Back
+        </button>
+        <button data-goto="screen-6" class="btn-pill px-8 py-3 text-lg">
+          Make A Wish! 🎂 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 6: INTERACTIVE BIRTHDAY CAKE & FINAL TOAST
+       ============================================ -->
+  <section id="screen-6" class="screen bg-sky-gradient px-4 py-12 pb-24 overflow-hidden">
+    <div class="max-w-xl w-full flex flex-col items-center text-center">
+      <h2 id="cake-heading" class="text-3xl sm:text-5xl font-bold text-[#e06d44] mb-2">
+        Make A Wish! ✨
+      </h2>
+      <p id="cake-subtext" class="text-base sm:text-lg text-[#4a6070] mb-4 font-medium">
+        Aankhein band karo, ek wish maango, aur candles par click karke bujhao!
+      </p>
+
+      <!-- Interactive SVG Cake with Clickable Candles -->
+      <div id="interactive-cake" class="w-72 h-64 sm:w-80 sm:h-72 flex items-center justify-center cursor-pointer transition transform hover:scale-105" title="Click to blow out candles!">
+        <svg class="w-full h-full" viewBox="0 0 280 250" xmlns="http://www.w3.org/2000/svg">
+          <!-- Plate -->
+          <ellipse cx="140" cy="216" rx="112" ry="18" fill="#ffffff" stroke="#38444d" stroke-width="4"/>
+          <!-- Bottom Tier -->
+          <rect x="46" y="148" width="188" height="66" rx="16" fill="#d8b4fe" stroke="#38444d" stroke-width="4"/>
+          <!-- Bottom frosting wave -->
+          <path d="M46 164 Q70 182 94 164 Q118 182 140 164 Q162 182 186 164 Q210 182 234 164 L234 148 L46 148 Z" fill="#ffffff" stroke="#38444d" stroke-width="3"/>
+          <!-- Top Tier -->
+          <rect x="74" y="96" width="132" height="58" rx="14" fill="#ffd8be" stroke="#38444d" stroke-width="4"/>
+          <!-- Top frosting wave -->
+          <path d="M74 114 Q92 128 110 114 Q128 128 140 114 Q152 128 170 114 Q188 128 206 114 L206 96 L74 96 Z" fill="#fffaf5" stroke="#38444d" stroke-width="3"/>
+          <!-- Cute sprinkles -->
+          <circle cx="96" cy="186" r="4" fill="#ff9b71"/>
+          <circle cx="140" cy="192" r="4.5" fill="#7dd3fc"/>
+          <circle cx="186" cy="184" r="4" fill="#ffcf56"/>
+          <circle cx="114" cy="136" r="3.5" fill="#38a3a5"/>
+          <circle cx="166" cy="138" r="3.5" fill="#a855f7"/>
+
+          <!-- 3 Candles -->
+          <!-- Candle 1 -->
+          <g transform="translate(102, 54)">
+            <rect x="0" y="14" width="12" height="32" rx="3" fill="#7dd3fc" stroke="#38444d" stroke-width="2.5"/>
+            <path class="candle-flame animate-flame" d="M6 -6 C-2 6, 2 14, 6 14 C10 14, 14 6, 6 -6 Z" fill="#ffae00" stroke="#e06d44" stroke-width="1.5"/>
+            <circle class="candle-smoke hidden" cx="6" cy="8" r="5" fill="#cbd5e1"/>
+          </g>
+          <!-- Candle 2 -->
+          <g transform="translate(134, 48)">
+            <rect x="0" y="14" width="12" height="38" rx="3" fill="#ff9b71" stroke="#38444d" stroke-width="2.5"/>
+            <path class="candle-flame animate-flame" d="M6 -6 C-2 6, 2 14, 6 14 C10 14, 14 6, 6 -6 Z" fill="#ffae00" stroke="#e06d44" stroke-width="1.5"/>
+            <circle class="candle-smoke hidden" cx="6" cy="8" r="5" fill="#cbd5e1"/>
+          </g>
+          <!-- Candle 3 -->
+          <g transform="translate(166, 54)">
+            <rect x="0" y="14" width="12" height="32" rx="3" fill="#57cc99" stroke="#38444d" stroke-width="2.5"/>
+            <path class="candle-flame animate-flame" d="M6 -6 C-2 6, 2 14, 6 14 C10 14, 14 6, 6 -6 Z" fill="#ffae00" stroke="#e06d44" stroke-width="1.5"/>
+            <circle class="candle-smoke hidden" cx="6" cy="8" r="5" fill="#cbd5e1"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Final Revealed Message -->
+      <div id="final-message-box" class="hidden bg-white/92 border-4 border-[#d8b4fe] rounded-3xl px-6 py-5 shadow-xl mb-6 max-w-md">
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#6b21a8] mb-1">
+          Cheers to You, Bestie! 🥂✨
+        </h3>
+        <p class="text-sm sm:text-base text-[#4a6070] font-medium mb-2">
+          Har jagah, har phase mein, hamesha tere sath khada rahunga. Keep smiling & keep shining!
+        </p>
+        <p id="special-date-display" class="font-script text-xl text-[#e06d44]">
+          11.05.2026
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button id="btn-blow-candles" class="btn-teal px-7 py-3 text-base">
+          Blow Out Candles 💨
+        </button>
+        <button id="btn-replay" class="btn-pill px-7 py-3 text-base">
+          Replay from Start ↻
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CUSTOMIZE MODAL
+       ============================================ -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+    <div class="bg-[#fffdf9] border-4 border-[#d8b4fe] rounded-3xl shadow-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-2xl font-bold text-[#6b21a8]">Customize Gift 🐧✨</h3>
+        <button id="close-customize-btn" class="w-9 h-9 rounded-full bg-[#f3e8ff] hover:bg-[#e9d5ff] text-[#6b21a8] font-bold text-lg flex items-center justify-center">
+          ×
+        </button>
+      </div>
+
+      <div class="space-y-4 text-left">
+        <div>
+          <label class="block text-sm font-bold text-[#38444d] mb-1">Girl Bestie's Name</label>
+          <input id="input-name" type="text" class="w-full px-4 py-2 rounded-xl border-2 border-[#d8b4fe] focus:border-[#a855f7] outline-none bg-white" placeholder="Bestie" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-[#38444d] mb-1">Birthday Date (Final Screen)</label>
+          <input id="input-date" type="text" class="w-full px-4 py-2 rounded-xl border-2 border-[#d8b4fe] focus:border-[#a855f7] outline-none bg-white" placeholder="11.05.2026" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-[#38444d] mb-1">Bestie Letter (Screen 5)</label>
+          <textarea id="input-letter" rows="5" class="w-full px-4 py-2 rounded-xl border-2 border-[#d8b4fe] focus:border-[#a855f7] outline-none bg-white text-sm"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-[#38444d] mb-1">Custom Promises (1 per line, Title | Message)</label>
+          <textarea id="input-promises" rows="5" class="w-full px-4 py-2 rounded-xl border-2 border-[#d8b4fe] focus:border-[#a855f7] outline-none bg-white text-xs"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-sm font-bold text-[#38444d] mb-2">Upload Bestie Photos</label>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <label class="flex items-center justify-center gap-1.5 bg-white border-2 border-dashed border-[#c4b5fd] hover:border-[#a855f7] rounded-xl p-2.5 cursor-pointer font-semibold text-[#38444d]">
+              📸 Polaroid 1
+              <input type="file" accept="image/*" class="hidden" data-upload="mem1" />
+            </label>
+            <label class="flex items-center justify-center gap-1.5 bg-white border-2 border-dashed border-[#c4b5fd] hover:border-[#a855f7] rounded-xl p-2.5 cursor-pointer font-semibold text-[#38444d]">
+              😂 Polaroid 2
+              <input type="file" accept="image/*" class="hidden" data-upload="mem2" />
+            </label>
+            <label class="flex items-center justify-center gap-1.5 bg-white border-2 border-dashed border-[#c4b5fd] hover:border-[#a855f7] rounded-xl p-2.5 cursor-pointer font-semibold text-[#38444d]">
+              🤝 Polaroid 3
+              <input type="file" accept="image/*" class="hidden" data-upload="mem3" />
+            </label>
+            <label class="flex items-center justify-center gap-1.5 bg-white border-2 border-dashed border-[#c4b5fd] hover:border-[#a855f7] rounded-xl p-2.5 cursor-pointer font-semibold text-[#38444d]">
+              🎉 Polaroid 4
+              <input type="file" accept="image/*" class="hidden" data-upload="mem4" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="save-customize-btn" class="btn-pill px-6 py-2.5 text-sm">
+          Save Changes ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden reusable file input for direct click-on-photo replacement -->
+  <input id="direct-photo-input" type="file" accept="image/*" class="hidden" />
+
+  <script>
+    /* ============================================
+       DEFAULT GIRL-BESTIE CONFIG
+       ============================================ */
+    const DEFAULT_CONFIG = {
+      name: "Nafisa",
+      specialDate: "01.01.2027",
+      letter: `Happy Birthday Nafisa ji, Meri Sabse Cutest Best Friend! 🎉\n\nAaj tera din hai, aur main bas itna kehna chahta hoon ki tu meri life ke sabse khaas logon mein se ek hai. Chahe life ke koi bhi ups and downs aayein, main hamesha tere sath khada rahunga.\n\nHar mushkil mein tera sabse strong support system banne aur teri har smile ko protect karne ke liye main hamesha ready hoon. Tere har sapne ko support karunga aur life ke har phase mein tera lifelong best friend banke saath dunga.\n\nThank you for all the crazy laughs, endless gossips, late-night rants, aur itni saari pyaari memories ke liye. Aaj full enjoy kar, cake kha, aur hamesha aise hi haste reh!\n\nAlways by your side, your forever bestie! 🤝✨`,
+      promises: [
+        { emoji: "🤝", front: "Promise #1", title: "Hamesha Tere Sath Khada Rahunga", desc: "Always by your side chahe kuch bhi ho jaye, main hamesha tere sath hoon." },
+        { emoji: "🛡️", front: "Promise #2", title: "Har Situation Mein Tera Support System", desc: "Koi bhi problem ya tension ho, har mushkil mein tera sabse strong backup banunga." },
+        { emoji: "☕", front: "Promise #3", title: "Teri Saari Rants & Gossip Sununga", desc: "Bina bore hue aur bina judge kiye teri saari baatein aur drama poora sununga." },
+        { emoji: "🔒", front: "Promise #4", title: "Tere Secrets Hamesha Safe", desc: "Jo baat mujhe batayegi, wo hamesha lock rahegi—100% trust, forever." },
+        { emoji: "📞", front: "Promise #5", title: "Chahe 3 AM Ho Ya Koi Bhi Time", desc: "Bas ek call kar dena main hamesha available rahunga, no excuses." },
+        { emoji: "😊", front: "Promise #6", title: "Hamesha Tujhe Haste Hue Dekhna Hai", desc: "Teri smile sabse important hai, aur use protect karne ke liye kuch bhi karunga." }
+      ]
+    };
+
+    function makePlaceholderSVG(bg, fg, emoji, label) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+          <rect width="300" height="300" fill="${bg}"/>
+          <circle cx="150" cy="126" r="56" fill="${fg}" opacity="0.16"/>
+          <text x="150" y="150" font-size="82" text-anchor="middle">${emoji}</text>
+          <text x="150" y="232" font-family="Fredoka, sans-serif" font-size="22" font-weight="600" fill="${fg}" text-anchor="middle">${label}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const state = {
+      name: DEFAULT_CONFIG.name,
+      specialDate: DEFAULT_CONFIG.specialDate,
+      letter: DEFAULT_CONFIG.letter,
+      promises: JSON.parse(JSON.stringify(DEFAULT_CONFIG.promises)),
+      candlesBlown: false,
+      photos: {
+        mem1: makePlaceholderSVG("#f3e8ff", "#7e22ce", "🐧", "Click to Add Photo"),
+        mem2: makePlaceholderSVG("#fff2eb", "#e06d44", "😂", "Click to Add Photo"),
+        mem3: makePlaceholderSVG("#e8faf2", "#257a7c", "🤝", "Click to Add Photo"),
+        mem4: makePlaceholderSVG("#e0f2fe", "#0369a1", "🎉", "Click to Add Photo")
+      },
+      activeUploadSlot: null
+    };
+
+    /* ============================================
+       RENDER CONTENT
+       ============================================ */
+    function renderAllContent() {
+      document.getElementById("welcome-name").textContent = state.name;
+      document.getElementById("celebration-name").textContent = state.name + "!";
+      document.getElementById("letter-name").textContent = state.name;
+      document.getElementById("special-date-display").textContent = state.specialDate;
+
+      // Letter
+      const letterEl = document.getElementById("letter-content");
+      letterEl.innerHTML = "";
+      state.letter.split("\n").forEach((line) => {
+        if (!line.trim()) return;
+        const p = document.createElement("p");
+        p.textContent = line;
+        letterEl.appendChild(p);
+      });
+
+      // Photos
+      Object.keys(state.photos).forEach((key) => {
+        const img = document.getElementById("img-" + key);
+        if (img) img.src = state.photos[key];
+      });
+
+      // Flip Cards (6 Girl-Bestie Promises)
+      const grid = document.getElementById("promises-grid");
+      grid.innerHTML = "";
+      const cardColors = [
+        "bg-[#f3e8ff] border-2 border-[#d8b4fe] text-[#6b21a8]",
+        "bg-[#e8faf2] border-2 border-[#a8e6cf] text-[#257a7c]",
+        "bg-[#fff2eb] border-2 border-[#ffd0b8] text-[#c2410c]",
+        "bg-[#e0f2fe] border-2 border-[#bae6fd] text-[#0369a1]",
+        "bg-[#fef9e7] border-2 border-[#fde68a] text-[#b45309]",
+        "bg-[#fae8ff] border-2 border-[#f0abfc] text-[#86198f]"
+      ];
+      state.promises.forEach((p, idx) => {
+        const colorCls = cardColors[idx % cardColors.length];
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-white border-2 border-[#e9d5ff]">
+              <span class="text-4xl mb-2">${p.emoji || "🤝"}</span>
+              <h3 class="text-lg sm:text-xl font-bold text-[#38444d]">${p.front || "Promise #" + (idx + 1)}</h3>
+              <span class="text-xs text-[#64748b] mt-1 font-semibold">Tap to flip ✨</span>
+            </div>
+            <div class="flip-card-back ${colorCls}">
+              <h3 class="text-base sm:text-lg font-bold mb-1.5 leading-snug">${p.title}</h3>
+              <p class="font-body text-xs sm:text-sm text-[#38444d] font-medium">${p.desc}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => card.classList.toggle("flipped"));
+        grid.appendChild(card);
+      });
+    }
+
+    /* ============================================
+       SCREEN NAVIGATION
+       ============================================ */
+    const screenIds = ["screen-1", "screen-2", "screen-3", "screen-4", "screen-5", "screen-6"];
+
+    function updateNavDots(activeId) {
+      const idx = screenIds.indexOf(activeId);
+      document.querySelectorAll("#nav-dots .dot").forEach((dot, i) => {
+        if (i === idx) {
+          dot.className = "dot w-6 h-2.5 rounded-full bg-[#a855f7] transition-all";
+        } else {
+          dot.className = "dot w-2.5 h-2.5 rounded-full bg-[#cbd5e1] hover:bg-[#94a3b8] transition-all";
+        }
+      });
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((s) => {
+        s.classList.remove("visible");
+        setTimeout(() => {
+          if (!s.classList.contains("visible")) s.classList.remove("active");
+        }, 300);
+      });
+
+      const target = document.getElementById(screenId);
+      setTimeout(() => {
+        target.classList.add("active");
+        void target.offsetWidth;
+        target.classList.add("visible");
+        updateNavDots(screenId);
+
+        if (screenId === "screen-2") {
+          launchConfetti(140);
+        }
+      }, 260);
+    }
+
+    /* ============================================
+       INTERACTIVE CANDLES
+       ============================================ */
+    function blowOutCandles() {
+      if (state.candlesBlown) return;
+      state.candlesBlown = true;
+
+      document.querySelectorAll(".candle-flame").forEach((f) => f.classList.add("hidden"));
+      document.querySelectorAll(".candle-smoke").forEach((s) => {
+        s.classList.remove("hidden");
+        s.classList.add("smoke-puff");
+      });
+
+      document.getElementById("cake-heading").textContent = "Yayyy! Wish Granted! 🎊";
+      document.getElementById("cake-subtext").textContent = "Tere saare sapne poore hon, hamesha khush reh!";
+      document.getElementById("final-message-box").classList.remove("hidden");
+      document.getElementById("btn-blow-candles").classList.add("hidden");
+
+      launchConfetti(220);
+    }
+
+    function resetCandles() {
+      state.candlesBlown = false;
+      document.querySelectorAll(".candle-flame").forEach((f) => f.classList.remove("hidden"));
+      document.querySelectorAll(".candle-smoke").forEach((s) => {
+        s.classList.add("hidden");
+        s.classList.remove("smoke-puff");
+      });
+      document.getElementById("cake-heading").textContent = "Make A Wish! ✨";
+      document.getElementById("cake-subtext").textContent = "Aankhein band karo, ek wish maango, aur candles par click karke bujhao!";
+      document.getElementById("final-message-box").classList.add("hidden");
+      document.getElementById("btn-blow-candles").classList.remove("hidden");
+    }
+
+    document.getElementById("interactive-cake").addEventListener("click", blowOutCandles);
+    document.getElementById("btn-blow-candles").addEventListener("click", blowOutCandles);
+
+    /* ============================================
+       CONFETTI ENGINE
+       ============================================ */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(amount = 100) {
+      const colors = ["#c084fc", "#38a3a5", "#57cc99", "#ff9b71", "#ffcf56", "#7dd3fc"];
+      for (let i = 0; i < amount; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 200,
+          w: 7 + Math.random() * 7,
+          h: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 3.8,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > confettiCanvas.height + 20) {
+          confettiParticles.splice(idx, 1);
+        } else {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* ============================================
+       PHOTO UPLOAD HANDLER
+       ============================================ */
+    function handleImageFile(file, slotKey) {
+      if (!file || !slotKey) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.photos[slotKey] = e.target.result;
+        const img = document.getElementById("img-" + slotKey);
+        if (img) img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.querySelectorAll(".photo-slot").forEach((slot) => {
+      slot.addEventListener("click", () => {
+        state.activeUploadSlot = slot.getAttribute("data-slot");
+        document.getElementById("direct-photo-input").click();
+      });
+    });
+
+    document.getElementById("direct-photo-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file && state.activeUploadSlot) {
+        handleImageFile(file, state.activeUploadSlot);
+      }
+      e.target.value = "";
+    });
+
+    /* ============================================
+       NAVIGATION & REPLAY LISTENERS
+       ============================================ */
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => showScreen(btn.getAttribute("data-goto")));
+    });
+
+    document.getElementById("btn-replay").addEventListener("click", () => {
+      resetCandles();
+      showScreen("screen-1");
+    });
+
+    /* ============================================
+       CUSTOMIZE MODAL LOGIC
+       ============================================ */
+    const modal = document.getElementById("customize-modal");
+    document.getElementById("open-customize-btn").addEventListener("click", () => {
+      document.getElementById("input-name").value = state.name;
+      document.getElementById("input-date").value = state.specialDate;
+      document.getElementById("input-letter").value = state.letter;
+      document.getElementById("input-promises").value = state.promises
+        .map((p) => `${p.title} | ${p.desc}`)
+        .join("\n");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    document.getElementById("close-customize-btn").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.getElementById("save-customize-btn").addEventListener("click", () => {
+      state.name = document.getElementById("input-name").value.trim() || DEFAULT_CONFIG.name;
+      state.specialDate = document.getElementById("input-date").value.trim() || DEFAULT_CONFIG.specialDate;
+      state.letter = document.getElementById("input-letter").value.trim() || DEFAULT_CONFIG.letter;
+
+      const rawPromises = document.getElementById("input-promises").value.trim().split("\n");
+      const emojis = ["🤝", "🛡️", "☕", "🔒", "📞", "😊"];
+      const parsed = rawPromises
+        .map((line, i) => {
+          const parts = line.split("|");
+          if (parts.length < 2) return null;
+          return {
+            emoji: emojis[i % emojis.length],
+            front: "Promise #" + (i + 1),
+            title: parts[0].trim(),
+            desc: parts.slice(1).join("|").trim()
+          };
+        })
+        .filter(Boolean);
+      if (parsed.length > 0) state.promises = parsed;
+
+      renderAllContent();
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    document.querySelectorAll("[data-upload]").forEach((input) => {
+      input.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (file) handleImageFile(file, input.getAttribute("data-upload"));
+        e.target.value = "";
+      });
+    });
+
+    window.addEventListener("load", () => {
+      renderAllContent();
+      const firstScreen = document.getElementById("screen-1");
+      firstScreen.classList.add("active");
+      setTimeout(() => firstScreen.classList.add("visible"), 50);
+      updateNavDots("screen-1");
+    });
+  </script>
+</body>
+</html>
